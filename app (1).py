@@ -97,6 +97,25 @@ st.markdown(
 
 create_database()
 
+# --------------------------------------------------
+# LANGUAGE SELECTION
+# --------------------------------------------------
+
+LANGUAGES = {
+    "English": "en",
+    "తెలుగు": "te",
+    "हिन्दी": "hi",
+    "தமிழ்": "ta",
+    "ಕನ್ನಡ": "kn"
+}
+
+selected_language = st.selectbox(
+    "🌐 Select Your Language / భాషను ఎంచుకోండి",
+    list(LANGUAGES.keys())
+)
+
+st.session_state["language"] = LANGUAGES[selected_language]
+
 
 # --------------------------------------------------
 # DATABASE CONNECTION
@@ -136,65 +155,173 @@ if "cart_store_id" not in st.session_state:
 # LOGIN AND REGISTRATION
 # --------------------------------------------------
 
+
+
+# --------------------------------------------------
+# TRANSLATION SUPPORT
+# --------------------------------------------------
+
+TRANSLATIONS = {
+    "te": {
+        "Smart Kirana Management System": "స్మార్ట్ కిరాణా నిర్వహణ వ్యవస్థ",
+        "Welcome! Please Login or Register": "స్వాగతం! లాగిన్ లేదా నమోదు చేసుకోండి",
+        "Choose an option": "ఒక ఎంపికను ఎంచుకోండి",
+        "Login": "లాగిన్",
+        "Register": "నమోదు",
+        "Create New Account": "కొత్త ఖాతాను సృష్టించండి",
+        "Register As": "ఇలా నమోదు చేసుకోండి",
+        "Shop Owner": "దుకాణ యజమాని",
+        "Customer": "వినియోగదారు",
+        "Full Name": "పూర్తి పేరు",
+        "Create Username": "యూజర్ పేరు సృష్టించండి",
+        "Mobile Number": "మొబైల్ నంబర్",
+        "Create Password": "పాస్‌వర్డ్ సృష్టించండి",
+        "Confirm Password": "పాస్‌వర్డ్ నిర్ధారించండి",
+        "Store Name": "దుకాణం పేరు",
+        "State": "రాష్ట్రం",
+        "District": "జిల్లా",
+        "Village / Town": "గ్రామం / పట్టణం",
+        "Full Store Address": "దుకాణం పూర్తి చిరునామా",
+        "Your Kirana Store Details": "మీ కిరాణా దుకాణం వివరాలు",
+        "Create Account": "ఖాతా సృష్టించండి"
+    },
+    "hi": {
+        "Smart Kirana Management System": "स्मार्ट किराना प्रबंधन प्रणाली",
+        "Welcome! Please Login or Register": "स्वागत है! लॉगिन करें या पंजीकरण करें",
+        "Choose an option": "एक विकल्प चुनें",
+        "Login": "लॉगिन",
+        "Register": "पंजीकरण",
+        "Create New Account": "नया खाता बनाएं",
+        "Register As": "इस रूप में पंजीकरण करें",
+        "Shop Owner": "दुकान मालिक",
+        "Customer": "ग्राहक",
+        "Full Name": "पूरा नाम",
+        "Create Username": "यूज़रनेम बनाएं",
+        "Mobile Number": "मोबाइल नंबर",
+        "Create Password": "पासवर्ड बनाएं",
+        "Confirm Password": "पासवर्ड की पुष्टि करें",
+        "Store Name": "दुकान का नाम",
+        "State": "राज्य",
+        "District": "ज़िला",
+        "Village / Town": "गाँव / शहर",
+        "Full Store Address": "दुकान का पूरा पता",
+        "Your Kirana Store Details": "आपकी किराना दुकान का विवरण",
+        "Create Account": "खाता बनाएं"
+    },
+    "ta": {
+        "Smart Kirana Management System": "ஸ்மார்ட் மளிகை மேலாண்மை அமைப்பு",
+        "Welcome! Please Login or Register": "வரவேற்கிறோம்! உள்நுழையவும் அல்லது பதிவு செய்யவும்",
+        "Choose an option": "ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்",
+        "Login": "உள்நுழைவு",
+        "Register": "பதிவு",
+        "Create New Account": "புதிய கணக்கை உருவாக்கவும்",
+        "Register As": "இவ்வாறு பதிவு செய்யவும்",
+        "Shop Owner": "கடை உரிமையாளர்",
+        "Customer": "வாடிக்கையாளர்",
+        "Full Name": "முழுப் பெயர்",
+        "Create Username": "பயனர் பெயரை உருவாக்கவும்",
+        "Mobile Number": "கைபேசி எண்",
+        "Create Password": "கடவுச்சொல்லை உருவாக்கவும்",
+        "Confirm Password": "கடவுச்சொல்லை உறுதிப்படுத்தவும்",
+        "Store Name": "கடை பெயர்",
+        "State": "மாநிலம்",
+        "District": "மாவட்டம்",
+        "Village / Town": "கிராமம் / நகரம்",
+        "Full Store Address": "கடையின் முழு முகவரி",
+        "Your Kirana Store Details": "உங்கள் மளிகைக் கடை விவரங்கள்",
+        "Create Account": "கணக்கை உருவாக்கவும்"
+    },
+    "kn": {
+        "Smart Kirana Management System": "ಸ್ಮಾರ್ಟ್ ಕಿರಾಣಿ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ",
+        "Welcome! Please Login or Register": "ಸ್ವಾಗತ! ಲಾಗಿನ್ ಅಥವಾ ನೋಂದಣಿ ಮಾಡಿ",
+        "Choose an option": "ಒಂದು ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ",
+        "Login": "ಲಾಗಿನ್",
+        "Register": "ನೋಂದಣಿ",
+        "Create New Account": "ಹೊಸ ಖಾತೆಯನ್ನು ರಚಿಸಿ",
+        "Register As": "ಹೀಗೆ ನೋಂದಾಯಿಸಿ",
+        "Shop Owner": "ಅಂಗಡಿ ಮಾಲೀಕರು",
+        "Customer": "ಗ್ರಾಹಕರು",
+        "Full Name": "ಪೂರ್ಣ ಹೆಸರು",
+        "Create Username": "ಬಳಕೆದಾರ ಹೆಸರನ್ನು ರಚಿಸಿ",
+        "Mobile Number": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+        "Create Password": "ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ",
+        "Confirm Password": "ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
+        "Store Name": "ಅಂಗಡಿಯ ಹೆಸರು",
+        "State": "ರಾಜ್ಯ",
+        "District": "ಜಿಲ್ಲೆ",
+        "Village / Town": "ಗ್ರಾಮ / ಪಟ್ಟಣ",
+        "Full Store Address": "ಅಂಗಡಿಯ ಪೂರ್ಣ ವಿಳಾಸ",
+        "Your Kirana Store Details": "ನಿಮ್ಮ ಕಿರಾಣಿ ಅಂಗಡಿಯ ವಿವರಗಳು",
+        "Create Account": "ಖಾತೆ ರಚಿಸಿ"
+    }
+}
+
+
+def t(text):
+    language = st.session_state.get("language", "en")
+    return TRANSLATIONS.get(language, {}).get(text, text)
+
+
+# --------------------------------------------------
+# LOGIN AND REGISTRATION
+# --------------------------------------------------
+
 if not st.session_state.logged_in:
 
-    st.title("🛒 Smart Kirana Management System")
-    st.subheader("Welcome! Please Login or Register")
+    st.title("🛒 " + t("Smart Kirana Management System"))
+    st.subheader(t("Welcome! Please Login or Register"))
 
     page = st.radio(
-        "Choose an option",
+        t("Choose an option"),
         ["Login", "Register"],
-        horizontal=True
+        horizontal=True,
+        format_func=t
     )
 
-    # REGISTRATION
     if page == "Register":
 
-        st.subheader("Create New Account")
+        st.subheader(t("Create New Account"))
 
         role = st.selectbox(
-            "Register As",
-            ["Shop Owner", "Customer"]
+            t("Register As"),
+            ["Shop Owner", "Customer"],
+            format_func=t
         )
 
-        with st.form("registration_form"):
+        full_name = st.text_input(t("Full Name"))
+        username = st.text_input(t("Create Username"))
+        mobile = st.text_input(t("Mobile Number"))
 
-            full_name = st.text_input("Full Name")
-            username = st.text_input("Create Username")
-            mobile = st.text_input("Mobile Number")
+        password = st.text_input(
+            t("Create Password"),
+            type="password"
+        )
 
-            password = st.text_input(
-                "Create Password",
-                type="password"
-            )
+        confirm_password = st.text_input(
+            t("Confirm Password"),
+            type="password"
+        )
 
-            confirm_password = st.text_input(
-                "Confirm Password",
-                type="password"
-            )
+        if role == "Shop Owner":
 
-            if role == "Shop Owner":
+            st.divider()
+            st.subheader("🏪 " + t("Your Kirana Store Details"))
 
-                st.divider()
-                st.subheader("🏪 Your Kirana Store Details")
+            store_name = st.text_input(t("Store Name"))
+            state = st.text_input(t("State"))
+            district = st.text_input(t("District"))
+            area = st.text_input(t("Village / Town"))
+            address = st.text_area(t("Full Store Address"))
 
-                store_name = st.text_input("Store Name")
-                state = st.text_input("State")
-                district = st.text_input("District")
-                area = st.text_input("Village / Town")
-                address = st.text_area("Full Store Address")
+        else:
 
-            else:
+            store_name = ""
+            state = ""
+            district = ""
+            area = ""
+            address = ""
 
-                store_name = ""
-                state = ""
-                district = ""
-                area = ""
-                address = ""
-
-            register_button = st.form_submit_button(
-                "Create Account"
-            )
+        register_button = st.button(t("Create Account"))
 
         if register_button:
 
@@ -320,7 +447,6 @@ if not st.session_state.logged_in:
 
                     conn.close()
 
-    # LOGIN
     else:
 
         st.subheader("Login to Your Account")
@@ -367,6 +493,7 @@ if not st.session_state.logged_in:
 
                 st.error("Please select the correct login type.")
 
+
             elif bcrypt.checkpw(
                 login_password.encode("utf-8"),
                 user[3].encode("utf-8")
@@ -385,7 +512,7 @@ if not st.session_state.logged_in:
 
                 st.error("Incorrect password.")
 
-    st.stop()
+st.stop()
 
 
 # --------------------------------------------------
@@ -598,10 +725,9 @@ if st.session_state.user_role == "customer":
                     st.success(f"Your order {invoice_number} was placed successfully.")
                     st.warning(f"The order bill could not be created: {error}")
 
-                st.session_state.shopping_cart = []
-                st.rerun()
 
-    st.stop()
+
+               
 
 
 # --------------------------------------------------
