@@ -512,7 +512,7 @@ if not st.session_state.logged_in:
 
                 st.error("Incorrect password.")
 
-st.stop()
+    st.stop()
 
 
 # --------------------------------------------------
@@ -725,9 +725,10 @@ if st.session_state.user_role == "customer":
                     st.success(f"Your order {invoice_number} was placed successfully.")
                     st.warning(f"The order bill could not be created: {error}")
 
+                st.session_state.shopping_cart = []
+                st.rerun()
 
-
-               
+    st.stop()
 
 
 # --------------------------------------------------
